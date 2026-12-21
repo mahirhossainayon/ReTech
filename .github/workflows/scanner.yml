@@ -1,0 +1,19 @@
+name: Build Windows scanner
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install psutil pyinstaller
+      - shell: bash
+        run: sed -i 's|"__SITE__"|"https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"|' retech_scanner.py
+      - run: pyinstaller --onefile --name ReTechScanner retech_scanner.py
+      - run: gh release create "scanner-${{ github.run_number }}" dist/ReTechScanner.exe --title "ReTech Scanner ${{ github.run_number }}" --notes "Windows scanner"
+        env:
+          GH_TOKEN: ${{ github.token }}
