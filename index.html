@@ -20,7 +20,8 @@ h2{font-size:22px;margin:40px 0 8px}table{width:100%;border-collapse:collapse;ba
 <div class="w"><section id="start">
 <h2>Scan your laptop</h2>
 <ol><li>Download ReTech Scanner.</li><li>Run it and type <b>y</b> to allow the scan.</li><li>Your browser opens this site with the results.</li></ol>
-<p><a class="btn" id="exe" hidden>Download for Windows</a> <button class="btn alt" id="py" type="button">Download Python version</button></p>
+<p><a class="btn" id="exe" hidden>Download for Windows</a> <a class="btn" id="mac" hidden>Download for Mac</a> <button class="btn alt" id="py" type="button">Download Python version</button></p>
+<p><small>Mac (Apple silicon): unzip, then open ReTechScanner.command. If macOS blocks it, go to System Settings, Privacy &amp; Security, and click Open Anyway. Intel Macs: use the Python version.</small></p>
 <p><small>The Python version needs Python 3.9 or newer and <code>pip install psutil</code>.</small></p>
 <p><small>The scanner reads the laptop maker and model, processor, graphics, memory, storage, screen resolution, operating system, battery and drive health, and temperature. It does not read your files or serial numbers.</small></p>
 </section>
@@ -68,7 +69,7 @@ $('Ram').value=16;$('SSDStorage').value=512;$('Pixels_M').value=1920*1080/1e6;
 $('f').addEventListener('change',update);$('f').addEventListener('input',e=>{if(e.target.tagName=='INPUT')update()});update();
 
 const site=location.origin+location.pathname.replace(/index\.html$/,'');
-if(location.hostname.endsWith('.github.io')){const repo=location.pathname.split('/')[1];$('exe').href='https://github.com/'+location.hostname.split('.')[0]+'/'+repo+'/releases/latest/download/ReTechScanner.exe';$('exe').hidden=false}
+if(location.hostname.endsWith('.github.io')){const repo=location.pathname.split('/')[1];$('exe').href='https://github.com/'+location.hostname.split('.')[0]+'/'+repo+'/releases/latest/download/ReTechScanner.exe';$('exe').hidden=false;$('mac').href=$('exe').href.replace('ReTechScanner.exe','ReTechScanner-mac.zip');$('mac').hidden=false}
 $('py').onclick=async()=>{try{const r=await fetch('retech_scanner.py');if(!r.ok)throw 0;const t=(await r.text()).replace('"__SITE__"',JSON.stringify(site));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download='retech_scanner.py';a.click()}catch(e){$('note').textContent='Download failed. Open this page from its web address and try again.'}};
 function show(on){$('start').hidden=on;for(const e of [document.querySelector('main'),$('simh'),$('sim').parentNode])e.hidden=!on}
 function load(){const m=location.hash.match(/^#scan=([\w-]+)$/);if(!m)return show(false);

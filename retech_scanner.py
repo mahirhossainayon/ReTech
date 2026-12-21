@@ -80,6 +80,11 @@ def battery():
 
 
 def smart():
+    if OS == "Darwin":
+        m = re.search(r"SMART Status:\s*(\w+)", q(["diskutil", "info", "disk0"]))
+        if not m or m.group(1) == "Not":
+            return "UNKNOWN"
+        return "OK" if m.group(1) == "Verified" else "FAIL"
     dev = (q(["smartctl", "--scan"]).split() or [""])[0]
     if not dev:
         return "UNKNOWN"
